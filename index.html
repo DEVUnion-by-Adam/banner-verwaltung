@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8ff">
+  <meta name="description" content="DEVUnion Banner Control Center. Kunden-Websites und Attribution zentral verwalten.">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/363984081?v=4" type="image/png">
+  <title>Banner Control Center | DEVUnion</title>
+  <style>
+    :root{color-scheme:light;--ink:#17243b;--muted:#75839a;--line:#e4eaf3;--blue:#315fe8;--blue2:#244dcc;--pale:#f4f7fc;--green:#16845c;--red:#c3424b;--amber:#a96b12}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f8faff 0,#f4f7fc 420px,#f7f9fc 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .shell{width:min(1120px,calc(100% - 36px));margin:0 auto}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(220,228,240,.85)}
+    .brand{display:flex;align-items:center;gap:13px;font-weight:750;letter-spacing:-.03em}
+    .brand img{width:39px;height:39px;border-radius:12px;object-fit:cover;box-shadow:0 4px 14px #1c37651c}
+    .brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin-top:3px}
+    .top-note{font-size:12px;color:var(--muted)}
+    main{padding:58px 0 90px}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:800;color:var(--blue);margin-bottom:13px}
+    h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.055em;line-height:1.04;margin:0 0 14px;font-weight:760}
+    .lead{max-width:640px;color:#66758d;font-size:15px;line-height:1.7;margin:0}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 16px 50px rgba(32,57,99,.055)}
+    .login-wrap{max-width:460px;margin:48px auto 0;padding:34px}
+    .panel h2{font-size:19px;letter-spacing:-.03em;margin:0 0 8px}
+    .sub{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 24px}
+    label{display:block;font-size:12px;font-weight:700;color:#52617a;margin:0 0 8px}
+    input{width:100%;height:48px;border:1px solid #dce4f0;border-radius:12px;padding:0 14px;background:#fbfcff;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}
+    input:focus{border-color:#7392ef;box-shadow:0 0 0 4px #315fe814}
+    .field{margin-bottom:17px}
+    .btn{border:0;border-radius:12px;padding:12px 17px;font-size:13px;font-weight:750;transition:transform .18s,background .18s,box-shadow .18s}
+    .btn:hover{transform:translateY(-1px)}
+    .primary{background:var(--blue);color:white;box-shadow:0 7px 18px #315fe82b}
+    .primary:hover{background:var(--blue2)}
+    .secondary{background:#f0f4fb;color:#31415d;border:1px solid #e3eaf5}
+    .danger{background:#fff1f1;color:#b13c45;border:1px solid #f4dada}
+    .wide{width:100%}
+    .error{color:var(--red);font-size:12px;line-height:1.5;margin:13px 0 0;min-height:18px}
+    .hidden{display:none!important}
+    #dashboard{margin-top:42px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+    .stat{padding:19px 21px}
+    .stat span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+    .stat strong{display:block;font-size:29px;letter-spacing:-.05em;margin-top:8px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 17px}
+    .section-head h2{font-size:20px;letter-spacing:-.04em;margin:0}
+    .actions{display:flex;gap:9px;flex-wrap:wrap}
+    .add-panel{padding:24px;margin-bottom:27px}
+    .add-grid{display:grid;grid-template-columns:1fr 1.5fr auto;gap:12px;align-items:end}
+    .add-grid .field{margin:0}
+    .add-grid input{height:45px}
+    .site-list{display:grid;gap:14px}
+    .site-card{padding:22px 24px}
+    .site-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+    .site-name{font-size:17px;font-weight:760;letter-spacing:-.025em;margin:0 0 4px}
+    .site-url{font-size:12px;color:var(--muted);text-decoration:none;word-break:break-all}
+    .site-url:hover{color:var(--blue)}
+    .status{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:750;white-space:nowrap;background:#f1f4f8;color:#637189}
+    .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+    .status.ok{background:#eaf7f1;color:var(--green)}
+    .status.bad{background:#fff0f0;color:var(--red)}
+    .status.warn{background:#fff6e8;color:var(--amber)}
+    .site-meta{font-size:11px;color:#8995a8;margin-top:12px}
+    .parts{font-size:12px;color:#596981;margin-top:8px;line-height:1.55}
+    .snippet-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+    .snippets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+    .snippet{min-width:0;border:1px solid #e6ebf3;border-radius:14px;overflow:hidden;background:#fbfcff}
+    .snippet-head{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border-bottom:1px solid #e6ebf3;font-size:11px;font-weight:800;color:#52617a}
+    .snippet pre{margin:0;padding:13px;max-height:210px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:10px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#34435d}
+    .copy{font-size:10px;padding:6px 9px;border-radius:8px}
+    .empty{padding:38px;text-align:center;color:var(--muted);font-size:13px}
+    .footnote{font-size:11px;color:#8a96a9;line-height:1.6;margin-top:25px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17243b;color:white;padding:12px 17px;border-radius:12px;font-size:12px;box-shadow:0 10px 30px #17243b30;transition:.25s;z-index:5}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    footer{border-top:1px solid var(--line);padding:22px 0;color:#8b97a9;font-size:11px}
+    @media(max-width:760px){main{padding-top:42px}.stats{gap:9px}.stat{padding:15px}.stat strong{font-size:24px}.add-grid{grid-template-columns:1fr}.snippets{grid-template-columns:1fr}.site-top{display:block}.site-top .status{margin-top:12px}.login-wrap{padding:25px}.top-note{display:none}}
+    @media(max-width:430px){.shell{width:min(100% - 26px,1120px)}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.section-head{align-items:flex-start;flex-direction:column}.site-card{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <img src="https://avatars.githubusercontent.com/u/363984081?v=4" alt="DEVUnion Logo">
+        <div>DEVUnion<small>Banner Control Center</small></div>
+      </div>
+      <div class="top-note">Interne Projektverwaltung</div>
+    </header>
+
+    <main>
+      <div class="eyebrow">DEVUnion Services / Attribution</div>
+      <h1>Banner Control<br>Center.</h1>
+      <p class="lead">Kunden-Websites verwalten, Einbindungen erzeugen und automatisch prüfen, ob Banner und Footer noch vorhanden sind.</p>
+
+      <section id="login" class="panel login-wrap">
+        <h2>Administrator-Anmeldung</h2>
+        <p class="sub">Melde dich an, um die registrierten Kunden-Websites und ihre Einbindungen zu verwalten.</p>
+        <form id="login-form">
+          <div class="field">
+            <label for="password">ADMIN-PASSWORT</label>
+            <input id="password" type="password" autocomplete="current-password" placeholder="Passwort eingeben" required>
+          </div>
+          <button class="btn primary wide" id="login-button" type="submit">Sicher anmelden</button>
+          <p class="error" id="login-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <div class="stats">
+          <div class="panel stat"><span>Registrierte Websites</span><strong id="total-count">0</strong></div>
+          <div class="panel stat"><span>Vollständig aktiv</span><strong id="healthy-count">0</strong></div>
+          <div class="panel stat"><span>Prüfung erforderlich</span><strong id="issue-count">0</strong></div>
+        </div>
+
+        <div class="section-head">
+          <h2>Kunden-Websites</h2>
+          <div class="actions">
+            <button class="btn secondary" id="scan-button" type="button">Alle erneut prüfen</button>
+            <button class="btn secondary" id="logout-button" type="button">Abmelden</button>
+          </div>
+        </div>
+
+        <section class="panel add-panel">
+          <h2>Website hinzufügen</h2>
+          <p class="sub">Die Website wird registriert und direkt auf beide DEVUnion-Einbindungen geprüft.</p>
+          <form id="add-form" class="add-grid">
+            <div class="field"><label for="site-name">KUNDENNAME</label><input id="site-name" placeholder="z. B. Bäckerei Morgenkrust" required maxlength="100"></div>
+            <div class="field"><label for="site-url">WEBSITE-ADRESSE</label><input id="site-url" type="url" placeholder="https://beispiel.de" required></div>
+            <button class="btn primary" id="add-button" type="submit">Website hinzufügen</button>
+          </form>
+          <p class="error" id="add-error" role="alert"></p>
+        </section>
+
+        <div id="site-list" class="site-list"></div>
+        <p class="footnote">Die Prüfung liest den öffentlich erreichbaren HTML-Quelltext der eingetragenen Website aus. Bei Websites, die Inhalte erst clientseitig nachladen oder automatisierte Abrufe blockieren, kann der Status „Nicht erreichbar“ erscheinen, obwohl die Einbindung im Browser funktioniert. Die Prüfung speichert keine Besucher-IP-Adressen.</p>
+      </section>
+    </main>
+    <footer>DEVUnion Banner Control Center <span style="padding:0 7px">/</span> Interne Verwaltung</footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  const API = "https://fysvluopryeajeltermn.supabase.co/functions/v1/banner-admin";
+  const API_KEY = "sb_publishable_Bf8bFkzjBqC0jy98f4AJKQ_p5z9A6Xu";
+  const PROJECT_URL = "https://fysvluopryeajeltermn.supabase.co";
+  const tokenKey = "devunion_banner_admin_session";
+  let token = sessionStorage.getItem(tokenKey) || "";
+  let sites = [];
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function toast(message){
+    $("toast").textContent = message;
+    $("toast").classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => $("toast").classList.remove("show"), 2300);
+  }
+  async function request(payload, authenticated=true){
+    const headers = {"Content-Type":"application/json","apikey":API_KEY};
+    if(authenticated && token) headers["x-admin-token"] = token;
+    const response = await fetch(API,{method:"POST",headers,body:JSON.stringify(payload)});
+    const data = await response.json().catch(()=>({error:"Ungültige Serverantwort."}));
+    if(!response.ok){
+      if(response.status === 401 && authenticated){ signOut(false); }
+      throw new Error(data.error || "Die Anfrage ist fehlgeschlagen.");
+    }
+    return data;
+  }
+  function showDashboard(){
+    $("login").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+  }
+  function showLogin(){
+    $("dashboard").classList.add("hidden");
+    $("login").classList.remove("hidden");
+  }
+  function snippets(site){
+    const id = site.id;
+    const banner = `<!-- DEVUNION-BANNER-START | NICHT ENTFERNEN: Diese Einbindung ist Teil der DEVUnion-Attribution. -->
+<script>
+(function(){
+  var s=document.createElement("script");
+  s.src="https://raw.githubusercontent.com/DEVUnion-by-Adam/devunion-banner/main/banner.js?v="+Date.now();
+  s.setAttribute("data-site-id","${id}");
+  s.setAttribute("data-api","${PROJECT_URL}");
+  s.setAttribute("data-key","${API_KEY}");
+  document.head.appendChild(s);
+})();
+<\/script>
+<!-- DEVUNION-BANNER-END -->`;
+    const footer = `<!-- DEVUNION-FOOTER-START | NICHT ENTFERNEN: Diese Attribution muss sichtbar erhalten bleiben. -->
+<div class="devunion-footer-attribution" role="contentinfo" style="margin:20px 0 0;padding:14px 0;border-top:1px solid rgba(120,140,170,.2);font:12px/1.6 Inter,Arial,sans-serif;color:#7c8798;text-align:center">
+  Diese Website wurde entwickelt von
+  <a href="https://github.com/DEVUnion-by-Adam" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:700;text-decoration:none">DEVUnion</a>.
+</div>
+<!-- DEVUNION-FOOTER-END -->`;
+    return {banner,footer};
+  }
+  function statusInfo(site){
+    if(!site.enabled) return {label:"Deaktiviert",cls:"warn",detail:"Diese Website ist nicht mehr in der aktiven Überwachung."};
+    switch(site.check_status){
+      case "ok": return {label:"Beide Einbindungen gefunden",cls:"ok",detail:"Banner und Footer wurden im HTML-Quelltext gefunden."};
+      case "missing_banner": return {label:"Banner fehlt",cls:"bad",detail:"Die Banner-Markierung wurde nicht gefunden."};
+      case "missing_footer": return {label:"Footer fehlt",cls:"bad",detail:"Die Footer-Markierung wurde nicht gefunden."};
+      case "missing_both": return {label:"Einbindungen fehlen",cls:"bad",detail:"Banner und Footer wurden nicht gefunden."};
+      case "unreachable": return {label:"Nicht erreichbar",cls:"warn",detail:"Die Website konnte vom Prüfserver nicht zuverlässig abgerufen werden."};
+      case "invalid_url": return {label:"Adresse fehlt",cls:"warn",detail:"Für diese Website ist keine gültige HTTPS-Adresse hinterlegt."};
+      default: return {label:"Noch nicht geprüft",cls:"",detail:"Die erste Prüfung steht noch aus."};
+    }
+  }
+  function render(){
+    const active = sites.filter(s=>s.enabled);
+    $("total-count").textContent = active.length;
+    $("healthy-count").textContent = active.filter(s=>s.check_status==="ok").length;
+    $("issue-count").textContent = active.filter(s=>s.check_status!=="ok").length;
+    if(!sites.length){$("site-list").innerHTML='<div class="panel empty">Noch keine Kunden-Websites eingetragen.</div>';return;}
+    $("site-list").innerHTML = sites.map(site=>{
+      const st=statusInfo(site), code=snippets(site);
+      const last=site.last_check_at ? new Date(site.last_check_at).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"}) : "Noch keine Prüfung";
+      return `<article class="panel site-card">
+        <div class="site-top">
+          <div><h3 class="site-name">${esc(site.name || site.domain)}</h3><a class="site-url" href="${esc(site.site_url || "https://"+site.domain)}" target="_blank" rel="noopener noreferrer">${esc(site.site_url || site.domain)}</a></div>
+          <span class="status ${st.cls}"><i class="dot"></i>${st.label}</span>
+        </div>
+        <div class="parts">${st.detail}</div>
+        <div class="site-meta">Letzte Prüfung: ${esc(last)} ${site.last_http_status ? " · HTTP "+site.last_http_status : ""}</div>
+        <div class="snippet-actions">
+          <button class="btn secondary" data-toggle="${site.id}" type="button">HTML-Einbindungen anzeigen</button>
+          <button class="btn secondary" data-copy="${site.id}:banner" type="button">Banner kopieren</button>
+          <button class="btn secondary" data-copy="${site.id}:footer" type="button">Footer kopieren</button>
+          ${site.enabled ? `<button class="btn danger" data-disable="${site.id}" type="button">Website deaktivieren</button>` : ""}
+        </div>
+        <div class="snippets hidden" id="snippets-${site.id}">
+          <div class="snippet"><div class="snippet-head"><span>BANNER-EINBINDUNG</span><button class="btn secondary copy" data-copy="${site.id}:banner" type="button">Kopieren</button></div><pre>${esc(code.banner)}</pre></div>
+          <div class="snippet"><div class="snippet-head"><span>FOOTER-EINBINDUNG</span><button class="btn secondary copy" data-copy="${site.id}:footer" type="button">Kopieren</button></div><pre>${esc(code.footer)}</pre></div>
+        </div>
+      </article>`;
+    }).join("");
+  }
+  async function refresh(scan=true){
+    $("scan-button").disabled=true;
+    $("scan-button").textContent=scan?"Prüfung läuft …":"Lädt …";
+    try{
+      const data=await request({action:scan?"scan":"list"});
+      sites=data.sites||[];
+      render();
+      if(scan) toast("Prüfung abgeschlossen.");
+    }catch(error){toast(error.message);}
+    finally{$("scan-button").disabled=false;$("scan-button").textContent="Alle erneut prüfen";}
+  }
+  async function signOut(callServer=true){
+    if(callServer && token){try{await request({action:"logout"});}catch(_){}}
+    token="";sessionStorage.removeItem(tokenKey);showLogin();
+  }
+  $("login-form").addEventListener("submit",async event=>{
+    event.preventDefault();
+    $("login-error").textContent="";
+    $("login-button").disabled=true;
+    $("login-button").textContent="Anmeldung wird geprüft …";
+    try{
+      const data=await request({action:"login",password:$("password").value},false);
+      token=data.token;sessionStorage.setItem(tokenKey,token);$("password").value="";
+      showDashboard();await refresh(true);
+    }catch(error){$("login-error").textContent=error.message;}
+    finally{$("login-button").disabled=false;$("login-button").textContent="Sicher anmelden";}
+  });
+  $("add-form").addEventListener("submit",async event=>{
+    event.preventDefault();$("add-error").textContent="";
+    $("add-button").disabled=true;$("add-button").textContent="Wird gespeichert …";
+    try{
+      await request({action:"add",name:$("site-name").value,site_url:$("site-url").value});
+      $("add-form").reset();await refresh(true);toast("Website wurde hinzugefügt.");
+    }catch(error){$("add-error").textContent=error.message;}
+    finally{$("add-button").disabled=false;$("add-button").textContent="Website hinzufügen";}
+  });
+  $("scan-button").addEventListener("click",()=>refresh(true));
+  $("logout-button").addEventListener("click",()=>signOut(true));
+  $("site-list").addEventListener("click",async event=>{
+    const toggle=event.target.closest("[data-toggle]");
+    const copy=event.target.closest("[data-copy]");
+    const disable=event.target.closest("[data-disable]");
+    if(toggle){const el=$("snippets-"+toggle.dataset.toggle);el.classList.toggle("hidden");toggle.textContent=el.classList.contains("hidden")?"HTML-Einbindungen anzeigen":"HTML-Einbindungen ausblenden";}
+    if(copy){
+      const [id,part]=copy.dataset.copy.split(":");
+      const site=sites.find(s=>s.id===id);if(!site)return;
+      const code=snippets(site)[part];
+      try{await navigator.clipboard.writeText(code);toast(part==="banner"?"Banner-Code kopiert.":"Footer-Code kopiert.");}
+      catch(_){toast("Kopieren wurde vom Browser blockiert.");}
+    }
+    if(disable){
+      if(!confirm("Diese Website wirklich aus der aktiven Überwachung nehmen?"))return;
+      try{await request({action:"disable",site_id:disable.dataset.disable});await refresh(false);toast("Website deaktiviert.");}
+      catch(error){toast(error.message);}
+    }
+  });
+  if(token){showDashboard();refresh(true);}else{showLogin();}
+})();
+</script>
+</body>
+</html>
