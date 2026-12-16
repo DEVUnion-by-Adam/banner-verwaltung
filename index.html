@@ -59,8 +59,7 @@
     .site-url{font-size:12px;color:var(--muted);text-decoration:none;word-break:break-all}
     .site-url:hover{color:var(--blue)}
     .status{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:750;white-space:nowrap;background:#f1f4f8;color:#637189}
-    .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
-    .status.ok{background:#eaf7f1;color:var(--green)}
+        .status.ok{background:#eaf7f1;color:var(--green)}
     .status.bad{background:#fff0f0;color:var(--red)}
     .status.warn{background:#fff6e8;color:var(--amber)}
     .site-meta{font-size:11px;color:#8995a8;margin-top:12px}
@@ -138,7 +137,7 @@
         <p class="footnote">Die Prüfung liest den öffentlich erreichbaren HTML-Quelltext der eingetragenen Website aus. Bei Websites, die Inhalte erst clientseitig nachladen oder automatisierte Abrufe blockieren, kann der Status „Nicht erreichbar“ erscheinen, obwohl die Einbindung im Browser funktioniert. Die Prüfung speichert keine Besucher-IP-Adressen.</p>
       </section>
     </main>
-    <footer>DEVUnion Banner Control Center <span style="padding:0 7px">/</span> Interne Verwaltung</footer>
+    <footer>DEVUnion Banner Control Center <span style="padding:0 7px">|</span> Interne Verwaltung</footer>
   </div>
   <div id="toast" class="toast" role="status"></div>
 
@@ -224,10 +223,10 @@
       return `<article class="panel site-card">
         <div class="site-top">
           <div><h3 class="site-name">${esc(site.name || site.domain)}</h3><a class="site-url" href="${esc(site.site_url || "https://"+site.domain)}" target="_blank" rel="noopener noreferrer">${esc(site.site_url || site.domain)}</a></div>
-          <span class="status ${st.cls}"><i class="dot"></i>${st.label}</span>
+          <span class="status ${st.cls}">${st.label}</span>
         </div>
         <div class="parts">${st.detail}</div>
-        <div class="site-meta">Letzte Prüfung: ${esc(last)} ${site.last_http_status ? " · HTTP "+site.last_http_status : ""}</div>
+        <div class="site-meta">Letzte Prüfung: ${esc(last)} ${site.last_http_status ? " | HTTP "+site.last_http_status : ""}</div>
         <div class="snippet-actions">
           <button class="btn secondary" data-toggle="${site.id}" type="button">HTML-Einbindungen anzeigen</button>
           <button class="btn secondary" data-copy="${site.id}:banner" type="button">Banner kopieren</button>
